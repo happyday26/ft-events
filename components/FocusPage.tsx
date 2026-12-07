@@ -1,9 +1,7 @@
-import { fetchFocusBriefings } from "@/lib/focus-report";
+import { FOCUS_BRIEFINGS } from "@/lib/focus-report";
 import SiteHeader from "./SiteHeader";
 
-export default async function FocusPage() {
-  const briefings = await fetchFocusBriefings(5);
-
+export default function FocusPage() {
   return (
     <>
       <SiteHeader />
@@ -14,11 +12,10 @@ export default async function FocusPage() {
             Focus
           </h1>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-sage-800/70">
-            Five stories that matter, by subject — refreshed from live feeds
-            every visit.
+            Five stories that matter, by subject.
           </p>
           <nav aria-label="Focus briefings" className="mt-4 flex flex-wrap gap-2">
-            {briefings.map((briefing) => (
+            {FOCUS_BRIEFINGS.map((briefing) => (
               <a
                 key={briefing.id}
                 href={`#${briefing.id}`}
@@ -30,7 +27,7 @@ export default async function FocusPage() {
           </nav>
         </header>
 
-        {briefings.map((briefing) => (
+        {FOCUS_BRIEFINGS.map((briefing) => (
           <section
             key={briefing.id}
             id={briefing.id}
@@ -44,15 +41,6 @@ export default async function FocusPage() {
               </h2>
               <p className="mt-0.5 text-xs text-sage-800/55">
                 {briefing.updatedAt}
-                {" · "}
-                <a
-                  href={briefing.sourceHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:underline"
-                >
-                  {briefing.sourceLabel}
-                </a>
               </p>
             </div>
 
@@ -60,40 +48,36 @@ export default async function FocusPage() {
               {briefing.lede}
             </p>
 
-            {briefing.stories.length === 0 ? (
-              <p className="text-sm text-sage-800/60">No stories available.</p>
-            ) : (
-              <ol className="space-y-4">
-                {briefing.stories.map((story, index) => (
-                  <li
-                    key={story.id}
-                    className="rounded-lg bg-white px-3 py-3 ring-1 ring-forest-100"
-                  >
-                    <div className="flex items-baseline gap-2">
-                      <span className="w-4 shrink-0 text-xs font-semibold text-forest-700">
-                        {index + 1}.
-                      </span>
-                      <h3 className="font-serif text-base font-semibold text-sage-900">
-                        {story.title}
-                      </h3>
-                    </div>
-                    <p className="mt-2 pl-6 text-sm leading-relaxed text-sage-800/80">
-                      {story.body}
-                    </p>
-                    <p className="mt-2 pl-6 text-xs">
-                      <a
-                        href={story.sourceHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-medium text-forest-700 hover:underline"
-                      >
-                        {story.sourceLabel} →
-                      </a>
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            )}
+            <ol className="space-y-4">
+              {briefing.stories.map((story, index) => (
+                <li
+                  key={story.id}
+                  className="rounded-lg bg-white px-3 py-3 ring-1 ring-forest-100"
+                >
+                  <div className="flex items-baseline gap-2">
+                    <span className="w-4 shrink-0 text-xs font-semibold text-forest-700">
+                      {index + 1}.
+                    </span>
+                    <h3 className="font-serif text-base font-semibold text-sage-900">
+                      {story.title}
+                    </h3>
+                  </div>
+                  <p className="mt-2 pl-6 text-sm leading-relaxed text-sage-800/80">
+                    {story.body}
+                  </p>
+                  <p className="mt-2 pl-6 text-xs">
+                    <a
+                      href={story.sourceHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-forest-700 hover:underline"
+                    >
+                      {story.sourceLabel} →
+                    </a>
+                  </p>
+                </li>
+              ))}
+            </ol>
           </section>
         ))}
       </main>
