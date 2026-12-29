@@ -1,9 +1,7 @@
-import { fetchFocusBriefings } from "@/lib/focus-report";
+import { FOCUS_BRIEFINGS } from "@/lib/focus-report";
 import SiteHeader from "./SiteHeader";
 
-export default async function FocusPage() {
-  const briefings = await fetchFocusBriefings(5);
-
+export default function FocusPage() {
   return (
     <>
       <SiteHeader />
@@ -14,11 +12,10 @@ export default async function FocusPage() {
             Focus
           </h1>
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-sage-800/70">
-            Five stories that matter, by subject — refreshed from live feeds
-            every visit.
+            Five stories that matter, by subject.
           </p>
           <nav aria-label="Focus briefings" className="mt-4 flex flex-wrap gap-2">
-            {briefings.map((briefing) => (
+            {FOCUS_BRIEFINGS.map((briefing) => (
               <a
                 key={briefing.id}
                 href={`#${briefing.id}`}
@@ -30,7 +27,7 @@ export default async function FocusPage() {
           </nav>
         </header>
 
-        {briefings.map((briefing) => (
+        {FOCUS_BRIEFINGS.map((briefing) => (
           <section
             key={briefing.id}
             id={briefing.id}
@@ -44,15 +41,6 @@ export default async function FocusPage() {
               </h2>
               <p className="mt-0.5 text-xs text-sage-800/55">
                 {briefing.updatedAt}
-                {" · "}
-                <a
-                  href={briefing.sourceHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:underline"
-                >
-                  {briefing.sourceLabel}
-                </a>
               </p>
             </div>
 
